@@ -1,0 +1,127 @@
+BACKUP ~FairyLandWarrior/backup~ 
+AUTHOR ~q0102030201q~ 
+
+README ~%MOD_FOLDER%/tra/%LANGUAGE%/readme.txt~
+
+VERSION ~v0.5~
+
+AUTO_EVAL_STRINGS
+
+AUTO_TRA ~%MOD_FOLDER%/tra/%s~
+
+
+LANGUAGE  ~Simplified Chinese~	~schinese~  ~FairyLandWarrior/tra/schinese/gameflw.tra~                         
+
+BEGIN @1
+
+ACTION_IF GAME_IS ~bgee bg2ee eet~ THEN BEGIN
+INCLUDE ~FairyLandWarrior/lib/fl#add_kit_ee.tpa~
+
+END
+
+//宗派名称(kitlist)
+ADD_KIT ~FairyLandWarrior~
+
+//宗派可用武器(clasweap.2da)
+~FairyLandWarrior 1 1 1 1 1 1 1 1~
+
+//宗派武器熟练(weapprof.2da)
+~FairyLandWarrior 2 2 1 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 1 1 1 1 1 2 2 2 3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0~
+                                                                   
+//宗派属性要求(abclasrq.2da)
+~FairyLandWarrior 17 10 17 13 10 10~
+
+//宗派属性修正(abclsmod.2da)
+~FairyLandWarrior 1 0 1 0 0 0~
+
+//宗派转职要求1(abdcdsrq.2da)
+~FairyLandWarrior 17 10 17 13 10 10~
+
+//宗派转职要求2(abdcscrq.2da)
+~FairyLandWarrior 17 10 17 13 10 10~
+
+//宗派可选阵营(alignmnt.2da)
+~FairyLandWarrior 1 1 1 1 1 1 1 1 1~
+
+//宗派可转职业(dualclas.2da)
+~FairyLandWarrior 0 1 1 1 1 0~
+
+//特殊能力2da位置(clabdrd)
+~FairyLandWarrior\2da\clabflw.2DA~
+
+//适用种族(k_d_h)
+~K_F_D K_F_E K_F_G K_F_H K_F_HE K_F_HL K_F_HO~
+
+//禁用物品及职业类型(kitlist)
+~0x00004000 2~
+
+//高等级能力2DA文件名称(ludrd)
+~fi0~
+
+//TOB初始装备
+~* * * BAG29 * * * * * * * * * * * * * * * *~
+ SAY @1
+ SAY @1
+ SAY @2
+
+ACTION_IF GAME_IS ~bgee bg2ee eet~ THEN BEGIN
+ LAF fl#add_kit_ee STR_VAR kit_name = FairyLandWarrior END
+END
+
+
+//被动技能//
+
+COPY ~FairyLandWarrior/spells/flw#b1.spl~      ~override/flw#b1.spl~
+
+COPY ~FairyLandWarrior/spells/flw#b2.spl~      ~override/flw#b2.spl~
+
+COPY ~FairyLandWarrior/spells/flw#b3.spl~      ~override/flw#b3.spl~
+
+
+//主动技能//
+
+COPY ~FairyLandWarrior/spells/spcl#flw.spl~      ~override/spcl#flw.spl~
+SAY NAME1 @700099
+SAY UNIDENTIFIED_DESC @700100
+
+COPY ~FairyLandWarrior/spells/flw#01.spl~      ~override/flw#01.spl~
+SAY NAME1 @700101
+SAY UNIDENTIFIED_DESC @700102
+
+COPY ~FairyLandWarrior/spells/flw#01a.spl~      ~override/flw#01a.spl~
+
+COPY ~FairyLandWarrior/spells/flw#02.spl~      ~override/flw#02.spl~
+SAY NAME1 @700103
+SAY UNIDENTIFIED_DESC @700104
+
+COPY ~FairyLandWarrior/spells/flw#03.spl~      ~override/flw#03.spl~
+SAY NAME1 @700105
+SAY UNIDENTIFIED_DESC @700106
+
+COPY ~FairyLandWarrior/spells/flw#04.spl~      ~override/flw#04.spl~
+SAY NAME1 @700107
+SAY UNIDENTIFIED_DESC @700108
+
+COPY ~FairyLandWarrior/spells/flw#04a.spl~      ~override/flw#04a.spl~
+
+COPY ~FairyLandWarrior/spells/flw#04b.spl~      ~override/flw#04b.spl~
+
+COPY ~FairyLandWarrior/spells/flw#04c.spl~      ~override/flw#04c.spl~
+
+COPY ~FairyLandWarrior/spells/flw#04d.spl~      ~override/flw#04d.spl~
+
+COPY ~FairyLandWarrior/spells/flw#04e.spl~      ~override/flw#04e.spl~
+
+COPY ~FairyLandWarrior/spells/flw#05.spl~      ~override/flw#05.spl~
+SAY NAME1 @700109
+SAY UNIDENTIFIED_DESC @700110
+
+
+//2da表格 效果写入//
+
+COPY ~FairyLandWarrior/2da~ ~override~
+
+COPY ~FairyLandWarrior/eff~ ~override~
+
+COPY ~override/KITLIST.2da~        ~override/KITLIST2.2da~
+COPY ~override/LUABBR.2da~        ~override/LUABBR2.2da~
